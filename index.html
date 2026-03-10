@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Enlaces de Juegos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1e1e2f;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            min-height: 100vh;
+            margin: 0;
+        }
+        h1 {
+            margin-bottom: 30px;
+        }
+        .link-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 80%;
+            max-width: 500px;
+        }
+        .link-box {
+            background-color: #4cafef;
+            padding: 15px 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .link-box a {
+            color: #fff;
+            text-decoration: none;
+            display: block;
+        }
+        .link-box:hover {
+            background-color: #6fb5ff;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <h1>Mis Enlaces de Juegos</h1>
+    <div class="link-container" id="linkContainer">
+        <!-- Los enlaces se generarán aquí -->
+    </div>
+
+    <script>
+        // 🔹 LISTA DE ENLACES EDITABLE 🔹
+        const enlaces = [
+            { nombre: "Google Spreadsheet", url: "https://docs.google.com/spreadsheets/d/1LiPWunyOovrTVM8QZjyhsOaL5EntvpGuQYgzz-pB8C0/edit?gid=757651137#gid=757651137" },
+            { nombre: "Toombler", url: "https://toombler.itch.io" },
+            { nombre: "You Are The Code", url: "https://thinkwithgames.itch.io/youarethecode" },
+            { nombre: "Type Word", url: "https://bcraft128.itch.io/type-word" },
+            { nombre: "Seeking the Guardian", url: "#" } // Cambia "#" por el enlace real si lo tienes
+        ];
+
+        const container = document.getElementById("linkContainer");
+
+        // 🔹 Generar un div por cada enlace 🔹
+        enlaces.forEach(enlace => {
+            const div = document.createElement("div");
+            div.classList.add("link-box");
+
+            const a = document.createElement("a");
+            a.href = enlace.url;
+            a.target = "_blank";
+            a.textContent = enlace.nombre;
+
+            div.appendChild(a);
+            container.appendChild(div);
+        });
+    </script>
+</body>
+</html>
